@@ -957,7 +957,12 @@ h1 {
   .reveal { opacity: 1; transform: none; transition: none; }
   .stars, .dot, .map-dot, .door-glow { animation: none; }
   html { scroll-behavior: auto; }
-  .intro { display: none; }
-  .intro-word span, .intro-logo, .intro-sub, .intro-bar, .intro-bar span, .intro-halo, .intro-seam, .intro-skip { animation: none; opacity: 1; transform: none; }
+  /* still show the opening, just without movement: logo + word, then fade */
+  .intro { animation: introGone 0.5s ease 1s forwards; }
+  .intro-door, .intro-seam, .intro-shock, .intro-skip { display: none; }
+  .intro-core { animation: none; }
+  .intro-halo { animation: none; opacity: 1; transform: none; }
+  .intro-word span, .intro-logo, .intro-sub, .intro-bar, .intro-bar span { animation: none; opacity: 1; transform: none; }
   .intro-word span { color: #ece9f7; -webkit-text-fill-color: #ece9f7; }
+  .intro-bar span { width: 100%; }
 }

@@ -199,3 +199,64 @@ document.querySelectorAll(".grid .feature").forEach((el, i) => {
     { passive: true }
   );
 })();
+
+/* ---------- live members / online counts ---------- */
+/* Pulled straight from Discord's public invite endpoint, so the numbers on
+   the page stay current without touching the code again. If the request
+   fails (offline, rate limit) the hard-coded numbers stay as a fallback. */
+(function () {
+  const API =
+    "https://discord.com/api/v10/invites/pBwgvgjKxF?with_counts=true&with_expiration=true";
+  const REFRESH = 60000;
+
+  function each(sel, fn) {
+    document.querySelectorAll(sel).forEach(fn);
+  }
+
+  function fmt(n) {
+    if (n < 1000) return String(n);
+    return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k";
+  }
+
+  function apply(members, online) {
+    each("[data-live-members]", (el) => {
+      el.textContent = fmt(members);
+    });
+
+    if (online === null) return;
+
+    each("[data-live-online]", (el) => {
+      el.textContent = fmt(online);
+    });
+
+    each("[data-live-pill]", (el) => {
+      el.textContent = fmt(online) + " online right now · " + fmt(members) + " members";
+    });
+
+    each("[data-live-summary]", (el) => {
+      el.textContent = fmt(members) + " members · " + fmt(online) + " online";
+    });
+  }
+
+  function load() {
+    if (!window.fetch || document.hidden) return;
+
+    fetch(API, { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data.approximate_member_count !== "number") return;
+
+        const online =
+          typeof data.approximate_presence_count === "number"
+            ? data.approximate_presence_count
+            : null;
+
+        apply(data.approximate_member_count, online);
+      })
+      .catch(() => {});
+  }
+
+  load();
+  setInterval(load, REFRESH);
+  document.addEventListener("visibilitychange", load);
+})();

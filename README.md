@@ -7,13 +7,14 @@ Invite: https://discord.gg/pBwgvgjKxF
 ## Structure
 
 ```
-public/           the site itself (plain HTML/CSS/JS, no build step)
+public/                the site itself (plain HTML/CSS/JS, no build step)
   index.html
   styles.css
   script.js
-worker.js         Cloudflare Worker that serves public/ as static assets
-deploy.json       deployment manifest for Freebuff Sites
-.github/workflows/pages.yml   publishes public/ to GitHub Pages
+vercel.json            deploy config for Vercel (serves public/, no build)
+worker.js              optional Cloudflare Worker that serves public/ as static assets
+deploy.json            optional deployment manifest for Freebuff Sites
+.github/workflows/pages.yml   optionally publishes public/ to GitHub Pages
 ```
 
 ## Run locally
@@ -24,7 +25,26 @@ npx serve public
 python3 -m http.server 3000 --directory public
 ```
 
-## Hosting
+Open http://localhost:3000
 
-- **GitHub Pages** — Settings → Pages → Source: *GitHub Actions*. Every push to `main` republishes.
-- **Freebuff Sites** — deploy `deploy.json` with the Sites deployer.
+## Deploy on Vercel
+
+1. Push this repo to GitHub (already done: `Spark0410/paradise-website`).
+2. On [vercel.com](https://vercel.com) → **Add New → Project** → import the repo.
+3. Leave everything at the defaults — no build step, no install step. `vercel.json`
+   already tells Vercel to serve `public/` and to skip a build:
+   - **Framework Preset:** Other
+   - **Root Directory:** `./`
+   - **Build Command:** empty / override off
+   - **Output Directory:** `public` (from `vercel.json`)
+4. **Deploy**. Every push to `main` redeploys automatically.
+
+The site is 100% static, so it also works on any other static host (GitHub Pages,
+Cloudflare Pages, Netlify). No environment variables or secrets are needed.
+
+## Notes
+
+- The opening animation plays on every page load. It can be skipped with a tap,
+  click, scroll or key press. If the visitor's system asks for reduced motion, a
+  short motion-free version is shown instead of nothing.
+- Clicking any empty area fires the particle burst.

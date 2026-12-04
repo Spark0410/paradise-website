@@ -1,9 +1,11 @@
 /* ---------- opening doors ---------- */
+/* Always plays on page load. If the system asks for reduced motion we still
+   show a short, motion-free version (logo fades in, then the doors open). */
 (function () {
   const intro = document.getElementById("intro");
-  const KEY = "paradise-intro-seen";
-  let closed = false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DURATION = reduced ? 1500 : 3600;
+  let closed = false;
 
   function unlock() {
     document.body.classList.remove("intro-lock");
@@ -13,7 +15,6 @@
     if (closed) return;
     closed = true;
     unlock();
-    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     if (!intro) return;
     intro.classList.add("skip");
     setTimeout(() => intro.remove(), 700);
@@ -24,21 +25,13 @@
     return;
   }
 
-  let seen = false;
-  try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  document.documentElement.classList.add(reduced ? "motion-lite" : "motion-full");
 
-  if (seen) {
-    intro.remove();
-    unlock();
-  } else if (reduced) {
-    intro.remove();
-    unlock();
-  } else {
-    intro.addEventListener("pointerdown", finish, { passive: true });
-    window.addEventListener("keydown", finish, { passive: true });
-    window.addEventListener("wheel", finish, { passive: true });
-    setTimeout(finish, 3600);
-  }
+  intro.addEventListener("pointerdown", finish, { passive: true });
+  window.addEventListener("keydown", finish, { passive: true });
+  window.addEventListener("wheel", finish, { passive: true });
+  window.addEventListener("touchmove", finish, { passive: true });
+  setTimeout(finish, DURATION);
 })();
 
 /* ---------- fade-up on scroll ---------- */
@@ -73,6 +66,7 @@ document.querySelectorAll(".grid .feature").forEach((el, i) => {
 
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* reduced motion: a soft, quick glow instead of flying particles */
   const COLORS = ["#c4b5fd", "#f9a8d4", "#67e8f9", "#ffffff", "#8b5cf6"];
   const MAX = 700;
   const INTERACTIVE = "a,button,input,textarea,select,label,summary,[role='button']";
@@ -99,9 +93,15 @@ document.querySelectorAll(".grid .feature").forEach((el, i) => {
   }
 
   function burst(x, y) {
-    if (reduced) return;
-
     const touch = window.matchMedia("(pointer: coarse)").matches;
+
+    if (reduced) {
+      bits.push({ t: "ring", x, y, r: 26, life: 1, fade: 0.06, c: "#c4b5fd" });
+      if (bits.length > MAX) bits = bits.slice(-MAX);
+      if (!raf) raf = requestAnimationFrame(tick);
+      return;
+    }
+
     const count = Math.min(touch ? 22 : 34, MAX);
 
     for (let i = 0; i < count; i++) {
@@ -164,7 +164,7 @@ document.querySelectorAll(".grid .feature").forEach((el, i) => {
       const b = bits[i];
 
       if (b.t === "ring") {
-        b.r += 8.5;
+        if (!reduced) b.r += 8.5;
         b.life -= b.fade;
       } else {
         b.vy += 0.055;

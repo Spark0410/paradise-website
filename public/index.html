@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>paradise — late-night talks, music &amp; friendships</title>
 <meta name="description" content="paradise is a cozy Discord community for late-night talks, shared playlists and friendships that outlast the sunrise. 79 members and counting." />
 <meta name="theme-color" content="#0a0714" />
@@ -13,7 +13,34 @@
 <link rel="icon" href="https://cdn.discordapp.com/icons/1570040360241995857/a569779a832c9cf9e902bb3798816691.png?size=128" type="image/png" />
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="intro-lock">
+
+<!-- ============ opening: the doors ============ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-door left">
+    <div class="door-glow"></div>
+  </div>
+  <div class="intro-door right">
+    <div class="door-glow"></div>
+  </div>
+
+  <div class="intro-core">
+    <div class="intro-halo"></div>
+    <div class="intro-seam"></div>
+    <img class="intro-logo" src="https://cdn.discordapp.com/icons/1570040360241995857/a569779a832c9cf9e902bb3798816691.png?size=256" alt="" width="104" height="104" />
+    <div class="intro-word" aria-label="paradise">
+      <span style="--i:0">p</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">a</span><span style="--i:4">d</span><span style="--i:5">i</span><span style="--i:6">s</span><span style="--i:7">e</span>
+    </div>
+    <p class="intro-sub">late-night talks · music · friendships</p>
+    <div class="intro-bar"><span></span></div>
+  </div>
+
+  <div class="intro-shock"></div>
+  <p class="intro-skip">tap anywhere to skip</p>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <div class="sky" aria-hidden="true">
   <span class="glow glow-a"></span>
   <span class="glow glow-b"></span>
@@ -28,10 +55,11 @@
   </a>
   <nav class="nav-links">
     <a href="#about">About</a>
+    <a href="#map">Channels</a>
     <a href="#inside">Inside</a>
     <a href="#join">Join</a>
   </nav>
-  <a class="btn btn-small" href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">Join server</a>
+  <a class="btn btn-small btn-primary" href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">Join server</a>
 </header>
 
 <main id="top">
@@ -52,7 +80,7 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.3 5.3A16.6 16.6 0 0 0 16.2 4l-.3.6a12 12 0 0 1 3.6 1.3 12.6 12.6 0 0 0-11 0A12 12 0 0 1 12.1 4.6L11.8 4a16.6 16.6 0 0 0-4.1 1.3C5 9.2 4.4 13 4.7 16.7a16.7 16.7 0 0 0 5 2.5l.9-1.5a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.3-1.1.6-1.7.8l.9 1.5a16.7 16.7 0 0 0 5-2.5c.4-4.3-.6-8-2.8-11.4ZM9.7 14.5c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Zm4.6 0c-.9 0-1.7-.8-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9-.7 1.9-1.7 1.9Z"/></svg>
           Join the server
         </a>
-        <a class="btn btn-ghost" href="#inside">Look around first</a>
+        <a class="btn btn-ghost" href="#map">Look around first</a>
       </div>
       <p class="tiny">Free to join · No application · Just say hi</p>
     </div>
@@ -72,8 +100,9 @@
       </div>
       <div class="card-rows">
         <div class="row"><span class="hash">#</span> main-chat <em>someone's always here</em></div>
-        <div class="row"><span class="hash">#</span> music <em>playlists &amp; soundboard</em></div>
-        <div class="row"><span class="hash">#</span> late-night <em>3am thoughts welcome</em></div>
+        <div class="row"><span class="hash">#</span> media-dump <em>clips, edits, chaos</em></div>
+        <div class="row"><span class="hash">#</span> music <em>Kyvvii on loop</em></div>
+        <div class="row"><span class="hash">♪</span> lounge <em>quiet company</em></div>
       </div>
     </div>
   </section>
@@ -94,7 +123,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 4v10.3a3.6 3.6 0 1 1-2-3.2V7.6l-6 1.6v7.9a3.6 3.6 0 1 1-2-3.2V7.4L19 4Z"/></svg>
         </div>
         <h3>Music that fits the mood</h3>
-        <p>Shared playlists, song drops at midnight, soundboard chaos and the one track everyone has on repeat that week.</p>
+        <p>Three music rooms, a shared queue and a soundboard that gets out of hand at the perfect moment. Someone is always playing something.</p>
       </article>
       <article class="feature reveal">
         <div class="ico">
@@ -106,16 +135,100 @@
     </div>
   </section>
 
+  <section id="map" class="section">
+    <p class="kicker">The map</p>
+    <h2 class="section-title">Every corner of paradise.</h2>
+
+    <div class="map-panel reveal">
+      <div class="map-head">
+        <img src="https://cdn.discordapp.com/icons/1570040360241995857/a569779a832c9cf9e902bb3798816691.png?size=64" alt="" width="40" height="40" />
+        <div class="map-head-text">
+          <strong>paradise</strong>
+          <span>79 Members <i>·</i> Community</span>
+        </div>
+        <span class="map-badge">live</span>
+      </div>
+
+      <div class="map-body">
+        <div class="cat">
+          <p class="cat-name">[hub]</p>
+          <ul>
+            <li class="ch"><span class="ci">#</span> exclusive</li>
+            <li class="ch"><span class="ci">#</span> rules-📜</li>
+            <li class="ch"><span class="ci">📢</span> announcements</li>
+            <li class="ch"><span class="ci">#</span> swlf-roles</li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <p class="cat-name">[community]</p>
+          <ul>
+            <li class="ch"><span class="ci">#</span> main-chat</li>
+            <li class="ch"><span class="ci">#</span> ai-chatww</li>
+            <li class="ch"><span class="ci">#</span> media-dump</li>
+            <li class="ch"><span class="ci">#</span> bot-cmds</li>
+            <li class="ch"><span class="ci">#</span> lines</li>
+            <li class="ch"><span class="ci">#</span> lvls</li>
+            <li class="ch"><span class="ci">#</span> intercall</li>
+            <li class="ch"><span class="ci">#</span> bump</li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <p class="cat-name">[arcade]</p>
+          <ul>
+            <li class="ch"><span class="ci">#</span> owo</li>
+            <li class="ch"><span class="ci">#</span> tnd</li>
+            <li class="ch"><span class="ci">#</span> aki</li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <p class="cat-name">[support&amp;apply]</p>
+          <ul>
+            <li class="ch"><span class="ci">#</span> apply-for-staff</li>
+            <li class="ch"><span class="ci">#</span> open-a-ticket</li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <p class="cat-name">[audio]</p>
+          <ul>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> lounge</li>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> duo <em class="count">2</em></li>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> trio <em class="count">3</em></li>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> squad <em class="count">4</em></li>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> study</li>
+          </ul>
+        </div>
+
+        <div class="cat">
+          <p class="cat-name">[music]</p>
+          <ul>
+            <li class="ch"><span class="ci">#</span> music-cmds</li>
+            <li class="ch voice playing"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 4v10.3a3.6 3.6 0 1 1-2-3.2V7.6l-6 1.6v7.9a3.6 3.6 0 1 1-2-3.2V7.4L19 4Z"/></svg></span> music <em class="now">49:53:19</em></li>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> music 2</li>
+            <li class="ch voice"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3l4-3.5v13L7 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Zm11.5-1.9a1 1 0 0 1 1.4.2 5.5 5.5 0 0 1 0 7.4 1 1 0 1 1-1.5-1.3 3.5 3.5 0 0 0 0-4.8 1 1 0 0 1 .1-1.5Z"/></svg></span> music 3</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="map-foot">
+        <span class="map-dot"></span> Kyvvii is listening to music right now
+      </div>
+    </div>
+  </section>
+
   <section id="inside" class="section split">
     <div class="split-copy reveal">
       <p class="kicker">Inside the server</p>
       <h2 class="section-title left">Simple, cozy, low-pressure.</h2>
       <ul class="checklist">
         <li><span>›</span> A main chat that never fully sleeps</li>
-        <li><span>›</span> Voice channels for music, gaming or quiet company</li>
-        <li><span>›</span> A soundboard for when words aren't enough</li>
-        <li><span>›</span> Server news so you never miss what's happening</li>
-        <li><span>›</span> Friendly moderation — chill, but safe</li>
+        <li><span>›</span> Five voice rooms — lounge, duo, trio, squad, study</li>
+        <li><span>›</span> Three music rooms with a 24/7 queue</li>
+        <li><span>›</span> Arcade channels for owo, tnd and aki</li>
+        <li><span>›</span> Staff applications and tickets, if you want to help out</li>
       </ul>
       <a class="btn btn-primary" href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">Take a look inside</a>
     </div>
@@ -137,9 +250,7 @@
     <div class="join-panel reveal">
       <h2>The door's open.</h2>
       <p>One click, no questions. Say hi in <code>#main-chat</code> and see if it feels like your kind of place.</p>
-      <a class="btn btn-primary btn-lg" href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">
-        discord.gg/pBwgvgjKxF
-      </a>
+      <a class="btn btn-primary btn-lg" href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">discord.gg/paradise</a>
       <p class="tiny">Invite link never expires · 79 members · 33 online</p>
     </div>
   </section>
@@ -151,7 +262,7 @@
     <span>paradise</span>
   </div>
   <p>late-night talks · music · friendships</p>
-  <a href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">discord.gg/pBwgvgjKxF</a>
+  <a href="https://discord.gg/pBwgvgjKxF" target="_blank" rel="noopener">discord.gg/paradise</a>
 </footer>
 
 <script src="script.js" defer></script>

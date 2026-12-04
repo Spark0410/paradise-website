@@ -50,6 +50,7 @@ Cloudflare Pages, Netlify). No environment variables or secrets are needed.
   numbers written in `index.html` are only a fallback for when the request fails
   (offline, rate limit, invite revoked). No code edits are needed as the server
   grows — just keep the invite link valid.
+
 - The opening animation plays on every page load. It can be skipped with a tap,
   click, scroll or key press. If the visitor's system asks for reduced motion, a
   short motion-free version is shown instead of nothing.

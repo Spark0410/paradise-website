@@ -44,6 +44,12 @@ Cloudflare Pages, Netlify). No environment variables or secrets are needed.
 
 ## Notes
 
+- The member and online numbers are live. `script.js` fetches
+  `https://discord.com/api/v10/invites/pBwgvgjKxF?with_counts=true` on load and
+  every 60 seconds, then updates every spot on the page that shows them. The
+  numbers written in `index.html` are only a fallback for when the request fails
+  (offline, rate limit, invite revoked). No code edits are needed as the server
+  grows — just keep the invite link valid.
 - The opening animation plays on every page load. It can be skipped with a tap,
   click, scroll or key press. If the visitor's system asks for reduced motion, a
   short motion-free version is shown instead of nothing.
